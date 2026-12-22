@@ -1,6 +1,6 @@
 # Jojo’s NVForever Code Mods
 
-One community source for 13 optional mods. Pick individual downloads in the launcher. A copy of Fallout New Vegas and a compatible NVForever build are required.
+One community source for 30 optional mods. Pick individual downloads in the launcher. A copy of Fallout New Vegas and a compatible NVForever build are required.
 
 ## Add the catalog
 
@@ -46,9 +46,24 @@ Use a build with the corresponding APIs, such as Playground R4. Never change a m
 
 The two scope rows share one mod ID. The launcher can offer the classic package to older builds. Keep just one active.
 
+## Upstream examples
+
+This collection adds 17 examples from [NVForever main at 73f31c7](https://github.com/LootJunkieAzza/NVForever/tree/73f31c7ddb4285e6f588fd205ddf7c9c38b7f49d/examples/codemods). The eighteenth, `hello`, is already in the [official source](https://github.com/LootJunkieAzza/NVForever-Codemods). All 17 passed the December 22 nightly’s package and game-file checks. Some are small developer demonstrations.
+
+| Try | Examples |
+| --- | --- |
+| Movement and travel | [Grapple Swing](mods/grapple-swing), [Wasteland Buggy](mods/wasteland-buggy), [Wasteland Companion](mods/wasteland-companion) |
+| Weather, sound and vision | [Dynamic Weather](mods/dynamic-weather), [Dynamic Acoustics Helmet](mods/dynamic-acoustics-helmet), [Depth Visor](mods/depth-visor) |
+| Encounters | [Bounty](mods/bounty), [Bounty Camp](mods/bounty-camp), [Mojave A-Life Caravan](mods/mojave-alife-caravan) |
+| Animation | [Cape](mods/cape), [Motion Lean](mods/motion-lean), [Motion Creatures](mods/motion-creatures), [Automaton Rig](mods/automaton-rig-showcase) |
+| Menus and scripting | [Cyberware Loadout UI](mods/cyberware-loadout-ui), [Hello Script](mods/hello-script) |
+| Cross-mod calls | Install [Mojave Economy Core](mods/mojave-economy-core) before [Mojave Shop Addon](mods/mojave-shop-addon). |
+
+Try Motion Lean and Motion Overhaul separately. The two grapple demos and the weather demos also work best as individual experiments.
+
 ## Source and credits
 
-This is an independent collection. Each mod retains its authors and license in `codemod.toml` (MIT OR Apache-2.0). See [MIT](LICENSE-MIT) and [Apache-2.0](LICENSE-APACHE). The catalog scripts use the [NVForever repository license](LICENSE).
+This is an independent collection. Each mod retains its authors and license in `codemod.toml`. Automaton Rig Showcase and Cyberware Loadout UI use GPL-3.0-or-later. The other mod manifests specify MIT OR Apache-2.0. See [MIT](LICENSE-MIT) and [Apache-2.0](LICENSE-APACHE). The catalog scripts use the [NVForever repository license](LICENSE).
 
 - [Showcase](https://github.com/jojokengly/NVForever/pull/3) at `99a0b225a` supplies the classic scope, drone, rain, grapple and dispatch. The catalog includes generated sound effects.
 - [Warfare](https://github.com/jojokengly/NVForever/pull/4) at `824966b68` and [Goodsprings](https://github.com/jojokengly/NVForever/pull/2) at `3bb6ab0e9` supply the campaign and quest. The quest is labeled WIP here. Its meshes embed their textures. Loose PNGs are kept in [source-art](source-art) outside the download.
@@ -57,10 +72,12 @@ This is an independent collection. Each mod retains its authors and license in `
 
 ## Rebuild
 
-Use Python 3.11+, the original Iteration 13 ZIP pinned in [motion-source.json](motion-source.json), and a compatible Playground fnvtool. Set NVFOREVER_DATA to the installed game’s Data directory for the game-file check. Use a new output directory.
+For the 17 upstream examples, the source is pinned to the main commit linked above. The five audio generators supply the WAVs. Build Bounty, Cape, Motion Lean and Motion Creatures **inside that upstream checkout** so their relative SDK and WIT paths resolve. From each example folder run `cargo build --locked --release --target wasm32-wasip2` and copy the corresponding output (underscores replace hyphens) to `mods/<id>/mod.wasm` here. The release carries these binaries. The Cape fixture is excluded.
+
+Use Python 3.11+, the original Iteration 13 ZIP pinned in [motion-source.json](motion-source.json), and a compatible Playground fnvtool. Set NVFOREVER_DATA to the installed game’s Data directory for the game-file check. Use a new output directory. Save the [previous index](https://github.com/jojokengly/NVForever-CodeMods/releases/download/v1.0.0/codemods-index.json) as `v1.0.0-index.json`.
 
 ```sh
-python scripts/build.py --tag v1.0.0 --timestamp 1797963600 --motion motion-overhaul-0.1.0-iter13.zip --output dist --fnvtool /path/to/fnvtool
+python scripts/build.py --tag v1.1.0 --timestamp 1797964620 --previous v1.0.0-index.json --motion motion-overhaul-0.1.0-iter13.zip --output dist --fnvtool /path/to/fnvtool
 ```
 
 For future releases bump versions for changed packages, supply the last index with `--previous`, choose a new tag and timestamp, and retain historical release assets. Publish the complete output together. Report issues with the engine build, mod version, other active mods and steps to reproduce. Omit personal paths and saves.
