@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "source_id": "jojokengly-motion-overhaul",
+  "name": "Motion Overhaul (License-Free SOMA)",
+  "repo": "jojokengly/nvforever-motion-overhaul",
+  "homepage": "https://github.com/jojokengly/nvforever-motion-overhaul",
+  "generated_at": "2026-12-16T22:23:45Z",
+  "mods": [
+    {
+      "id": "motion-overhaul",
+      "name": "Motion Overhaul",
+      "version": "0.1.0",
+      "api": "0.4",
+      "component": "mod.wasm",
+      "description": "Milestone A of the motion overhaul (docs/codemods/anim-overhaul-mod.md): the player walks, runs and sprints with glTF clips retargeted at run time onto the game's skeleton through a locomotion blend graph. Needs a clip bank baked on your machine (README.md).",
+      "authors": [
+        "NVForever contributors"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "function-prefix": "MotionOverhaul_",
+      "permissions": [
+        "anim.assets",
+        "anim.movement",
+        "anim.pose",
+        "audio.play",
+        "config",
+        "debug.draw",
+        "events",
+        "game.read",
+        "physics.rig"
+      ],
+      "limits": {
+        "memory-mb": 256
+      },
+      "requires": [],
+      "after": [],
+      "plugins": [],
+      "tier": "visual",
+      "tag": "v0.1.0-iter13",
+      "download_url": "https://github.com/jojokengly/nvforever-motion-overhaul/releases/download/v0.1.0-iter13/motion-overhaul-0.1.0-iter13.zip",
+      "sha256": "a5fab6993c7d431b4e5e75217c3635c53c9aacbab530b804ded83a75e5deddb1",
+      "size_bytes": 25698352,
+      "changelog": "Iteration 13 (Phase 4): 958-clip 100% license-free NVIDIA MotionBricks SOMA + CC0 Quaternius UAL 2 bank with M1-M4 locomotion, parkour (vaults, mantles, slide, roll), and armed combat.",
+      "previous_versions": []
+    }
+  ]
+}
