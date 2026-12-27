@@ -111,3 +111,29 @@ function GSRat.notify(msg)
     pcall(ui.show_message, msg)
     log.info("[goodsprings-rat-problem] " .. msg)
 end
+
+function GSRat.v04(name)
+    return nvf and nvf[name] or nil
+end
+
+function GSRat.handle_token(h)
+    if not h then
+        return nil
+    end
+    if type(h) == "number" then
+        return h
+    end
+    if mod_scope and mod_scope.token then
+        local ok, tok = pcall(mod_scope.token, h)
+        if ok and type(tok) == "number" then
+            return tok
+        end
+    end
+    return tonumber(tostring(h):match("%d+"))
+end
+
+function GSRat.play_sound_2d(path, volume)
+    if audio and audio.play_sound_2d then
+        pcall(audio.play_sound_2d, path, volume or 1.0, 1.0)
+    end
+end

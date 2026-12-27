@@ -18,16 +18,17 @@ The launcher checks each release separately. After updating the engine, refresh 
 
 ## Pick a first experiment
 
-The December 22 nightly accepts APIs through 0.4. Try these individually. Follow each linked guide for controls. Paths in the original developer guides refer to the engine checkout.
+Recent official nightlies (December 26, 2026 and newer) accept APIs through 0.4, including Luau 0.4 bindings (`nvf.*`). Try these individually. Follow each linked guide for controls. Paths in the original developer guides refer to the engine checkout.
 
 | Mod | API | First thing to try |
 | --- | --- | --- |
 | [Motion Overhaul](https://github.com/jojokengly/nvforever-motion-overhaul/releases/tag/v0.1.0-iter13) | 0.4 | Walk, turn and sprint in third person. Iteration 13 includes its animation bank despite the older manifest wording. Install from only one source. |
+| [Mojave A-Life Warfare](mods/mojave-alife-warfare) | 0.4 | Press F7 to inspect the tactical map. Test separately from Mojave Dispatch, which also uses F7. |
+| [Forge Studio](mods/forge-studio) | 0.4 | Open a live editing workspace in a disposable save. |
 | [Tactical Grapple](mods/tactical-grapple) | 0.3 | Hold G to cast, release to coast and use X to switch modes. |
 | [Recon Drone](mods/recon-drone) | 0.3.1 | Face open space, press F6 and raise the Pip-Boy with Tab. |
 | [Rain & Wetness](mods/dynamic-rain-wetness) | 0.3.1 | Go outside and open the weather panel with F10. |
 | [Mojave Dispatch](mods/coop-tactical-ping-bounties) | 0.3 | Mark a target with Y or open the bounty board with F7. |
-| [Bunker Rounds](mods/bunker-rounds) | 0.3.1 | Enter `Rounds_Start` in the console to start a survival run. |
 | [Dual Render Scope](classic/mods/dual-render-scope) | 0.3.1 | Aim a scoped weapon in first person. Requires camera and viewmodel extensions. |
 | [Surface Weather Field Trip](mods/surface-weather-demo) | 0.3.1 | Enable the mod’s weather pass in Settings while outdoors. |
 | [Live Layout](mods/live-layout) | 0.3.1 | Blank workspace for builds with live editing tools. |
@@ -35,13 +36,12 @@ The December 22 nightly accepts APIs through 0.4. Try these individually. Follow
 
 ## Playground features
 
-Use a build with the corresponding APIs, such as Playground R4. Never change a manifest’s API to force installation.
+Use a build with the corresponding APIs, such as Playground R4 (or upstream PR #9703 for Bunker Rounds). Never change a manifest’s API to force installation.
 
 | Mod | API | First thing to try |
 | --- | --- | --- |
-| [Mojave A-Life Warfare](mods/mojave-alife-warfare) | 0.4.1 | Press F7 to inspect the tactical map. Test separately from Mojave Dispatch, which also uses F7. |
+| [Bunker Rounds](mods/bunker-rounds) | 0.3.1 | Enter `Rounds_Start` in the console to start a survival run (requires engine APIs from upstream PR #9703 / Playground R4). |
 | [Advanced Dual Render Scope](mods/dual-render-scope) | 0.5 | Aim through the weapon’s own lens. Leave the engine’s experimental 3D scopes off. |
-| [Forge Studio](mods/forge-studio) | 0.5 | Open a live editing workspace in a disposable save. |
 | [Modular Equipment](mods/modular-equipment) | 0.6 | Draw a Service Rifle or 9mm Pistol and press K to open the workbench. |
 
 The two scope rows share one mod ID. The launcher can offer the classic package to older builds. Keep just one active.

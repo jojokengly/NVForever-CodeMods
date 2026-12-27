@@ -3,20 +3,24 @@
 GSRatCellar = {}
 
 local function paint_ledger_canvas(tex)
+    local procedural_gfx = GSRat.v04("procedural_gfx")
+    if not procedural_gfx then
+        return
+    end
     -- Draw an authentic amber-on-dark pre-War bootlegger ledger onto the 256x256 procedural texture
     local ops = {
-        { kind = "clear", color = { r = 14, g = 11, b = 5, a = 255 } },
-        { kind = "rect", x = 8, y = 8, w = 240, h = 240, color = { r = 215, g = 148, b = 38, a = 255 }, filled = false },
-        { kind = "rect", x = 14, y = 14, w = 228, h = 28, color = { r = 195, g = 128, b = 28, a = 255 }, filled = true },
+        { op = "clear", color = { r = 14, g = 11, b = 5, a = 255 } },
+        { op = "stroke_rect", x = 8, y = 8, width = 240, height = 240, color = { r = 215, g = 148, b = 38, a = 255 }, stroke_width = 2 },
+        { op = "fill_rect", x = 14, y = 14, width = 228, height = 28, color = { r = 195, g = 128, b = 28, a = 255 } },
         -- Decorative ledger rows (bars representing 2077 whiskey shipments & tunnel diagram)
-        { kind = "rect", x = 22, y = 56, w = 150, h = 8, color = { r = 230, g = 165, b = 45, a = 255 }, filled = true },
-        { kind = "rect", x = 22, y = 74, w = 195, h = 6, color = { r = 185, g = 125, b = 32, a = 255 }, filled = true },
-        { kind = "rect", x = 22, y = 88, w = 172, h = 6, color = { r = 185, g = 125, b = 32, a = 255 }, filled = true },
-        { kind = "rect", x = 22, y = 102, w = 206, h = 6, color = { r = 185, g = 125, b = 32, a = 255 }, filled = true },
+        { op = "fill_rect", x = 22, y = 56, width = 150, height = 8, color = { r = 230, g = 165, b = 45, a = 255 } },
+        { op = "fill_rect", x = 22, y = 74, width = 195, height = 6, color = { r = 185, g = 125, b = 32, a = 255 } },
+        { op = "fill_rect", x = 22, y = 88, width = 172, height = 6, color = { r = 185, g = 125, b = 32, a = 255 } },
+        { op = "fill_rect", x = 22, y = 102, width = 206, height = 6, color = { r = 185, g = 125, b = 32, a = 255 } },
         -- Mini floorplan of cellar + hidden north tunnel
-        { kind = "rect", x = 64, y = 132, w = 128, h = 92, color = { r = 220, g = 152, b = 42, a = 255 }, filled = false },
-        { kind = "rect", x = 104, y = 120, w = 48, h = 14, color = { r = 255, g = 92, b = 40, a = 255 }, filled = true },
-        { kind = "rect", x = 84, y = 170, w = 88, h = 42, color = { r = 130, g = 88, b = 22, a = 255 }, filled = false },
+        { op = "stroke_rect", x = 64, y = 132, width = 128, height = 92, color = { r = 220, g = 152, b = 42, a = 255 }, stroke_width = 2 },
+        { op = "fill_rect", x = 104, y = 120, width = 48, height = 14, color = { r = 255, g = 92, b = 40, a = 255 } },
+        { op = "stroke_rect", x = 84, y = 170, width = 88, height = 42, color = { r = 130, g = 88, b = 22, a = 255 }, stroke_width = 1 },
     }
     pcall(procedural_gfx.draw_canvas_ops, tex, ops)
 end
@@ -33,6 +37,7 @@ function GSRatCellar.setup_world()
     end
 
     -- 1. Register 0.4 streaming worldspace + interior cell definition (PlaceKey save persistence)
+    local world_builder_v04 = GSRat.v04("world_builder_v04")
     if world_builder_v04 then
         pcall(world_builder_v04.define_worldspace, {
             key = GSRat.WORLD_KEY,
@@ -157,6 +162,7 @@ function GSRatCellar.setup_world()
             fog_far = 750.0,
         })
     end
+    local vfx_render_v04 = GSRat.v04("vfx_render_v04")
     if vfx_render_v04 then
         pcall(vfx_render_v04.register_reflection_probe, {
             key = "gs_cellar_probe",
@@ -281,10 +287,13 @@ function GSRatCellar.populate_interior()
     })
     GSRat.wall_prop = wall_h
 
-    if wall_h and not GSRat.wall_breached and world_destruct then
+    local world_destruct = GSRat.v04("world_destruct")
+    local wall_tok = GSRat.handle_token(wall_h)
+    if wall_tok and not GSRat.wall_breached and world_destruct then
         -- Register 3-stage destructible wall with Rapier brick debris + navmesh breach
         local ok, dh = pcall(world_destruct.register_destructible,
-            { kind = "prop-handle", id = tonumber(tostring(wall_h):match("%d+")) or 1 },
+            "prop_handle",
+            wall_tok,
             {
                 max_hp = 80.0,
                 stages = {
@@ -321,13 +330,15 @@ function GSRatCellar.populate_interior()
         visible = true,
     })
     GSRat.ledger_prop = ledger_h
+    local procedural_gfx = GSRat.v04("procedural_gfx")
     if procedural_gfx then
-        local tex_id = procedural_gfx.create_dynamic_texture(256, 256)
-        if tex_id then
+        local ok_tex, tex_id = pcall(procedural_gfx.create_dynamic_texture, 256, 256)
+        if ok_tex and tex_id then
             GSRat.ledger_tex = tex_id
             paint_ledger_canvas(tex_id)
-            if ledger_h then
-                pcall(procedural_gfx.bind_dynamic_texture, "prop", tonumber(tostring(ledger_h):match("%d+")) or 1, tex_id)
+            local ledger_tok = GSRat.handle_token(ledger_h)
+            if ledger_tok then
+                pcall(procedural_gfx.bind_dynamic_texture, "prop_handle", ledger_tok, tex_id)
             end
         end
     end
@@ -373,7 +384,8 @@ function GSRatCellar.force_breach()
     if GSRat.wall_breached then
         return
     end
-    pcall(audio.play_sound, "assets/audio/wall_crumble.ogg", { volume = 1.0 })
+    GSRat.play_sound_2d("assets/audio/wall_crumble.ogg", 1.0)
+    local world_destruct = GSRat.v04("world_destruct")
     if GSRat.wall_destruct_handle and world_destruct then
         pcall(world_destruct.fracture_prop,
             GSRat.wall_destruct_handle,

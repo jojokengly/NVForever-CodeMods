@@ -161,11 +161,12 @@ function GSRatDialogue.handle_trudy_choice(ev)
 end
 
 function GSRatDialogue.play_bootlegger_holotape()
-    pcall(audio.play_sound, "assets/audio/voice/bootlegger_holotape.ogg", { volume = 0.95 })
+    GSRat.play_sound_2d("assets/audio/voice/bootlegger_holotape.ogg", 0.95)
     GSRat.notify("Playing Holotape: Old Man Harlan's 2077 Bootlegger Recording")
 end
 
 function GSRatDialogue.open_ledger_scene()
+    local dialogue_v04 = GSRat.v04("dialogue_v04")
     if not dialogue_v04 then
         GSRatDialogue.play_bootlegger_holotape()
         return

@@ -3,6 +3,7 @@
 GSRatEncounter = {}
 
 function GSRatEncounter.start_music(combat_weight)
+    local radio_audio = GSRat.v04("radio_audio")
     if not radio_audio then return end
     local exp_w = combat_weight > 0.5 and 0.15 or 0.90
     local cbt_w = combat_weight > 0.5 and 0.90 or 0.0
@@ -21,13 +22,14 @@ function GSRatEncounter.start_music(combat_weight)
         end
     else
         pcall(radio_audio.update_music_stem_weights, GSRat.music_handle, {
-            { "explore", exp_w },
-            { "combat",  cbt_w },
+            explore = exp_w,
+            combat = cbt_w,
         }, 900)
     end
 end
 
 function GSRatEncounter.stop_music()
+    local radio_audio = GSRat.v04("radio_audio")
     if GSRat.music_handle and radio_audio then
         pcall(radio_audio.clear_music_stems, GSRat.music_handle, 800)
         GSRat.music_handle = nil
@@ -79,6 +81,7 @@ function GSRatEncounter.on_enter_cellar()
 end
 
 function GSRatEncounter.play_breach_cutscene()
+    local camera_cinematic = GSRat.v04("camera_cinematic")
     if not camera_cinematic then return end
     pcall(camera_cinematic.play_cutscene, {
         key = "gs_cellar_breach_reveal",
@@ -133,8 +136,9 @@ function GSRatEncounter.spawn_predator()
         pcall(actors.start_combat, ref_id, GSRat.PLAYER)
 
         -- Attach 2 custom API 0.4 VATS weak points onto the Tunnel Nightstalker
+        local combat_vats = GSRat.v04("combat_vats")
         if combat_vats then
-            local ok1, p1 = pcall(combat_vats.register_vats_part, { kind = "actor-ref", id = ref_id }, {
+            local ok1, p1 = pcall(combat_vats.register_vats_part, "actor_ref", ref_id, {
                 part_id = "venom_sac",
                 display_name = "Swollen Venom Sac",
                 bone_or_node = "Bip01 Head",
@@ -147,7 +151,7 @@ function GSRatEncounter.spawn_predator()
             })
             if ok1 and p1 then table.insert(GSRat.vats_parts, p1) end
 
-            local ok2, p2 = pcall(combat_vats.register_vats_part, { kind = "actor-ref", id = ref_id }, {
+            local ok2, p2 = pcall(combat_vats.register_vats_part, "actor_ref", ref_id, {
                 part_id = "scarred_flank",
                 display_name = "Scarred Flank",
                 bone_or_node = "Bip01 Spine1",

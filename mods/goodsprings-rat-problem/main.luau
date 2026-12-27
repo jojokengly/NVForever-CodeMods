@@ -13,13 +13,14 @@ function on_init()
         pcall(events_v031.subscribe_v031, "interactable-activated")
         pcall(events_v031.subscribe_v031, "travel-finished")
     end
+    local events_v04 = GSRat.v04("events_v04")
     if events_v04 then
         local sub04 = events_v04.subscribe_v04 or events_v04.subscribe
         if sub04 then
-            pcall(sub04, "prop-fractured")
-            pcall(sub04, "vats-part-destroyed")
-            pcall(sub04, "dialogue-choice")
-            pcall(sub04, "dialogue-closed")
+            pcall(sub04, "prop_fractured")
+            pcall(sub04, "vats_part_destroyed")
+            pcall(sub04, "dialogue_choice")
+            pcall(sub04, "dialogue_closed")
         end
     end
 
@@ -47,6 +48,7 @@ function on_event(kind, data)
     if kind == "game-loaded" then
         GSRat.load()
         -- Check 0.4 PlaceKey so loading a save made inside the cellar restores cellar props & lighting
+        local world_builder_v04 = GSRat.v04("world_builder_v04")
         if world_builder_v04 then
             local ok, place = pcall(world_builder_v04.current_place)
             if ok and place and place.cell_key == GSRat.CELL_KEY then
@@ -113,16 +115,24 @@ function on_event_v031(kind, data)
     end
 end
 
-function on_event_v04(kind, data)
-    if kind == "prop-fractured" and data and data.breached then
+function on_event_v04(ev, legacy_data)
+    local kind, data
+    if type(ev) == "table" then
+        kind = ev.kind
+        data = ev
+    else
+        kind = ev
+        data = legacy_data
+    end
+    if (kind == "prop_fractured" or kind == "prop-fractured") and data and data.breached then
         GSRatEncounter.on_wall_breached()
-    elseif kind == "vats-part-destroyed" and data then
+    elseif (kind == "vats_part_destroyed" or kind == "vats-part-destroyed") and data then
         if data.part_id == "venom_sac" then
             GSRat.notify("Critical Breach! The Nightstalker's Venom Sac ruptured!")
         elseif data.part_id == "scarred_flank" then
             GSRat.notify("Weak point shattered — the Nightstalker staggers!")
         end
-    elseif kind == "dialogue-choice" and data then
+    elseif (kind == "dialogue_choice" or kind == "dialogue-choice") and data then
         if data.choice_id == "play_holotape" then
             GSRatDialogue.play_bootlegger_holotape()
         elseif data.choice_id == "breach_hint" then
@@ -130,7 +140,7 @@ function on_event_v04(kind, data)
         elseif data.choice_id == "take_notes" then
             GSRat.notify("Holotape logged: Old Man Harlan's 2077 Bootlegger Tape.")
         end
-    elseif kind == "dialogue-closed" then
+    elseif kind == "dialogue_closed" or kind == "dialogue-closed" then
         GSRat.active_scene = nil
     end
 end

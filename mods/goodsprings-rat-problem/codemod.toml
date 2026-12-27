@@ -1,6 +1,6 @@
 id = "goodsprings-rat-problem"
 name = "Goodsprings: A Rat Problem (WIP)"
-version = "0.1.0"
+version = "0.1.1"
 api = "0.4"
 runtime = "luau"
 scripts = [
