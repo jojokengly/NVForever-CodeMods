@@ -1,6 +1,6 @@
 # Jojo’s NVForever Code Mods
 
-One community source for 30 optional mods. Pick individual downloads in the launcher. A copy of Fallout New Vegas and a compatible NVForever build are required.
+One community source for 31 optional mods. Pick individual downloads in the launcher. A copy of Fallout New Vegas and a compatible NVForever build are required.
 
 ## Add the catalog
 
@@ -42,6 +42,7 @@ Use a build with the corresponding APIs, such as Playground R4 (or upstream PR #
 | --- | --- | --- |
 | [Bunker Rounds](mods/bunker-rounds) | 0.3.1 | Enter `Rounds_Start` in the console to start a survival run (requires engine APIs from upstream PR #9703 / Playground R4). |
 | [Advanced Dual Render Scope](mods/dual-render-scope) | 0.5 | Aim through the weapon’s own lens. Leave the engine’s experimental 3D scopes off. |
+| [SUPER ADVANCED OPTICS - MUST TRY](mods/super-advanced-optics) | 0.5 | Next-generation dual-render 3D PiP optics for every scoped weapon. Aim down sights and wait a second. |
 | [Modular Equipment](mods/modular-equipment) | 0.6 | Draw a Service Rifle or 9mm Pistol and press K to open the workbench. |
 
 The two scope rows share one mod ID. The launcher can offer the classic package to older builds. Keep just one active.

@@ -1,0 +1,36 @@
+id = "super-advanced-optics"
+name = "SUPER ADVANCED OPTICS - MUST TRY"
+version = "1.0.0"
+api = "0.5"
+runtime = "luau"
+scripts = ["main.luau"]
+authors = ["jojokengly"]
+license = "MIT OR Apache-2.0"
+description = "Next-generation tactical dual-render 3D picture-in-picture optics for every scoped weapon in the Mojave. Features native 1-degree variable FOV, 2x-12x wheel zoom, etched reticles, thermal/NVG modes, and an unforgettable ballistic target-lock experience."
+function-prefix = "SuperOptics_"
+permissions = [
+    "audio.play",
+    "config",
+    "events",
+    "game.read",
+    "input.bind",
+    "render.rtt",
+    "render.shader",
+    "script.functions",
+    "ui.menus",
+    "ui.overlay",
+    "vfx.draw",
+]
+script-permissions = [
+    "audio.play",
+    "config",
+    "events",
+    "game.read",
+    "input.bind",
+    "render.rtt",
+    "render.shader",
+    "script.functions",
+    "ui.menus",
+    "ui.overlay",
+    "vfx.draw",
+]
